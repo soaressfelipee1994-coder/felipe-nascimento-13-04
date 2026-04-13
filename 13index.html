@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felipe Nascimento — Promoção de Eventos</title>
+<meta name="description" content="Eventos exclusivos no litoral norte e Campos do Jordão. Ingressos sem taxa, cupom FELIPEKP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;
+  --bg2:#f8f6f2;
+  --bg3:#f0ede7;
+  --ocean:#1e3a4a;
+  --ocean2:#2d5468;
+  --ocean-pale:#e8f0f4;
+  --text:#1a1a1a;
+  --text2:#4a4a4a;
+  --text3:#888;
+  --border:rgba(30,58,74,0.1);
+  --border2:rgba(30,58,74,0.25);
+  --accent:#1e3a4a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+/* POPUP */
+.popup-overlay{position:fixed;inset:0;background:rgba(30,58,74,0.5);display:flex;align-items:center;justify-content:center;z-index:999;padding:2rem}
+.popup-box{background:#fff;border:1px solid var(--border2);padding:2.5rem 2rem;max-width:400px;width:100%;text-align:center;position:relative}
+.popup-close{position:absolute;top:0.9rem;right:1.1rem;color:var(--text3);cursor:pointer;background:none;border:none;font-size:1.1rem}
+.popup-eye{font-size:0.52rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--ocean);margin-bottom:0.7rem}
+.popup-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:300;margin-bottom:0.5rem;line-height:1.1;color:var(--text)}
+.popup-title em{font-style:italic;color:var(--ocean)}
+.popup-sub{font-size:0.63rem;color:var(--text2);margin-bottom:1.4rem;line-height:1.7}
+.popup-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.8rem 1.5rem;background:var(--ocean);color:#fff;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;margin-bottom:0.7rem;width:100%;transition:background 0.2s}
+.popup-btn:hover{background:var(--ocean2)}
+.popup-skip{font-size:0.52rem;color:var(--text3);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;display:block;width:100%;text-align:center}
+
+/* TICKER */
+.ticker-wrap{background:var(--ocean);overflow:hidden;height:32px;display:flex;align-items:center}
+.ticker-label{font-size:0.48rem;letter-spacing:0.35em;text-transform:uppercase;color:rgba(255,255,255,0.5);padding:0 1.2rem;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.1);height:100%;display:flex;align-items:center;flex-shrink:0}
+.ticker-track-wrap{overflow:hidden;flex:1}
+.ticker-track{display:flex;animation:ticker 50s linear infinite;white-space:nowrap}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{display:inline-flex;align-items:center;gap:0.5rem;padding:0 1.8rem;height:32px;font-size:0.5rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);border-right:1px solid rgba(255,255,255,0.07);text-decoration:none;flex-shrink:0;transition:color 0.2s}
+.ticker-item:hover{color:#fff}
+.ticker-item .td{color:rgba(255,255,255,0.9);font-weight:500}
+.ticker-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.3);flex-shrink:0}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);text-decoration:none;cursor:pointer}
+.logo em{font-style:italic;color:var(--ocean)}
+.nav-right{display:flex;gap:2rem;align-items:center}
+.nav-right a{color:var(--text2);text-decoration:none;font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;transition:color 0.3s}
+.nav-right a:hover{color:var(--ocean)}
+
+/* HERO */
+.hero{padding:5rem 3rem 4.5rem;border-bottom:1px solid var(--border);background:#fff}
+.hero-eye{font-size:0.52rem;letter-spacing:0.45em;text-transform:uppercase;color:var(--ocean);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem}
+.hero-eye::after{content:'';flex:1;max-width:50px;height:1px;background:var(--ocean);opacity:0.25}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:300;line-height:0.95;color:var(--text);margin-bottom:2rem}
+.hero-title em{font-style:italic;color:var(--ocean)}
+.hero-title .l2{display:block;padding-left:3.5rem}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hero-desc{font-size:0.72rem;color:var(--text2);line-height:1.85;max-width:300px}
+.hero-btns{display:flex;gap:0.5rem;flex-wrap:wrap}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.65rem 1.3rem;font-size:0.56rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:400;transition:all 0.22s;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.btn-primary:hover{background:var(--ocean2)}
+.btn-secondary{background:transparent;color:var(--ocean);border-color:var(--border2)}
+.btn-secondary:hover{border-color:var(--ocean);background:var(--ocean-pale)}
+.btn-outline{background:transparent;color:var(--text2);border-color:var(--border)}
+.btn-outline:hover{border-color:var(--border2);color:var(--text)}
+.btn svg{width:11px;height:11px;flex-shrink:0}
+
+/* CUPOM */
+.cupom-bar{display:flex;align-items:center;justify-content:center;gap:1rem;padding:0.65rem 2rem;background:var(--ocean-pale);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.cupom-bar span{font-size:0.54rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ocean2)}
+.cupom-bar strong{font-size:0.58rem;letter-spacing:0.28em;color:var(--ocean);font-weight:500}
+.cupom-bar a{color:var(--ocean);text-decoration:none;font-size:0.54rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500}
+
+/* BUSCA */
+.search-bar{padding:1.3rem 3rem;border-bottom:1px solid var(--border);background:#fff;display:flex}
+.search-input{flex:1;background:var(--bg2);border:1px solid var(--border);border-right:none;padding:0.7rem 1.2rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.7rem;font-weight:300;outline:none}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--ocean)}
+.search-btn{padding:0.7rem 1.4rem;background:var(--ocean);border:1px solid var(--ocean);color:#fff;font-size:0.54rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;white-space:nowrap}
+.search-btn:hover{background:var(--ocean2)}
+.search-results{padding:0 3rem;max-height:0;overflow:hidden;transition:max-height 0.3s;background:#fff}
+.search-results.open{max-height:300px;padding:1rem 3rem;border-bottom:1px solid var(--border)}
+.sr-item{display:flex;align-items:center;justify-content:space-between;padding:0.7rem 0;border-bottom:1px solid var(--border);gap:1rem}
+.sr-item:last-child{border-bottom:none}
+.sr-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:300;color:var(--text)}
+.sr-meta{font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-top:0.1rem}
+.sr-link{font-size:0.48rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--ocean);text-decoration:none;border:1px solid var(--border2);padding:0.3rem 0.8rem;white-space:nowrap;transition:all 0.2s}
+.sr-link:hover{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.sr-none{font-size:0.62rem;color:var(--text3);padding:1rem 0}
+
+/* LOCAIS GRID — DESTINO */
+.locais-section{padding:3rem 3rem 0;background:#fff}
+.section-label{font-size:0.5rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--text3);margin-bottom:1.3rem;display:block}
+
+/* REGIÃO HEADER */
+.regiao-header{padding:1.2rem 0 0.8rem;display:flex;align-items:center;gap:0.8rem}
+.regiao-pin{font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--ocean);font-weight:500}
+.regiao-linha{flex:1;height:1px;background:var(--border)}
+.regiao-titulo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:300;color:var(--text);margin-bottom:0.2rem}
+
+/* LOCAIS CARDS */
+.locais-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:2.5rem}
+.local-card{position:relative;height:200px;overflow:hidden;cursor:pointer;border:1px solid var(--border)}
+.local-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.local-card:hover img{transform:scale(1.04)}
+.lc-fallback{width:100%;height:100%;background:linear-gradient(135deg,var(--ocean-pale),#b8d4e0);display:flex;align-items:center;justify-content:center}
+.lc-fallback-text{font-family:'Playfair Display',serif;font-size:2rem;font-weight:300;font-style:italic;color:rgba(30,58,74,0.2)}
+.lc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,18,26,0.78) 0%,rgba(10,18,26,0.1) 55%,transparent 100%);transition:all 0.3s}
+.local-card:hover .lc-overlay{background:linear-gradient(to top,rgba(30,58,74,0.85) 0%,rgba(30,58,74,0.2) 55%,transparent 100%)}
+.lc-content{position:absolute;bottom:0;left:0;right:0;padding:1.2rem}
+.lc-name{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:300;color:#fff;line-height:1;margin-bottom:0.2rem}
+.lc-loc{font-size:0.48rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.lc-badge{position:absolute;top:0.8rem;right:0.8rem;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);color:#fff;font-size:0.44rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.2rem 0.6rem;border:1px solid rgba(255,255,255,0.25)}
+.lc-badge.tba{background:rgba(30,58,74,0.4);border-color:rgba(255,255,255,0.15)}
+
+/* DETALHE LOCAL */
+.local-detail{display:none;background:#fff}
+.local-detail.active{display:block}
+.ld-top{padding:2.5rem 3rem 2rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:#fff}
+.ld-back{font-size:0.52rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--ocean);cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:0.35rem;margin-bottom:0.7rem;padding:0;opacity:0.8;transition:opacity 0.2s}
+.ld-back:hover{opacity:1}
+.ld-name{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:300;line-height:1;color:var(--text)}
+.ld-name em{font-style:italic;color:var(--ocean)}
+.ld-loc{font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text3);margin-top:0.3rem}
+.ld-actions{display:flex;flex-direction:column;gap:0.5rem;min-width:200px}
+.ld-actions .btn{justify-content:center;width:100%}
+
+/* WINTER BADGE */
+.winter-pill{display:inline-flex;align-items:center;gap:0.45rem;font-size:0.5rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ocean);margin-bottom:0.7rem;background:var(--ocean-pale);padding:0.35rem 0.8rem;border:1px solid var(--border)}
+.winter-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ocean);flex-shrink:0}
+
+/* SUB-EVENTOS (programações dentro de CJ) */
+.sub-eventos{padding:0 3rem 3rem;background:var(--bg2)}
+.se-header{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:0.8rem}
+.se-pin{font-size:0.5rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--ocean)}
+.se-name{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:300;color:var(--text)}
+.se-name em{font-style:italic;color:var(--ocean)}
+
+/* EVENTOS CARDS */
+.eventos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1.5rem}
+.ev-card{background:#fff;display:flex;flex-direction:column;overflow:hidden;transition:background 0.2s}
+.ev-card:hover{background:var(--bg2)}
+.ev-img-wrap{position:relative;height:160px;overflow:hidden;background:var(--bg3)}
+.ev-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.ev-card:hover .ev-img-wrap img{transform:scale(1.04)}
+.ev-placeholder{width:100%;height:160px;background:linear-gradient(135deg,var(--ocean-pale) 0%,#ccdde6 100%);display:flex;align-items:center;justify-content:center}
+.ev-placeholder span{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:300;font-style:italic;color:rgba(30,58,74,0.2);text-align:center;padding:0 1rem}
+.ev-img-date{position:absolute;top:0.7rem;left:0.7rem;background:rgba(255,255,255,0.92);color:var(--ocean);font-size:0.46rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.22rem 0.65rem;font-weight:500;font-family:'DM Sans',sans-serif}
+.ev-body{padding:1.1rem 1.3rem;flex:1;display:flex;flex-direction:column;gap:0.6rem}
+.ev-artist{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:300;color:var(--text);line-height:1.1}
+.ev-sub{font-size:0.52rem;color:var(--text3);letter-spacing:0.04em}
+.ev-links{display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:auto;padding-top:0.5rem}
+.eb{display:inline-flex;align-items:center;gap:0.3rem;padding:0.42rem 0.8rem;border:1px solid var(--border);color:var(--text2);font-size:0.48rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.22s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.eb:hover{border-color:var(--ocean);color:var(--ocean)}
+.eb.prim{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.eb.prim:hover{background:var(--ocean2)}
+.eb svg{width:10px;height:10px;flex-shrink:0}
+.ev-card.tba-card{opacity:0.5}
+.tba-pill{display:inline-block;padding:0.1rem 0.45rem;font-size:0.4rem;letter-spacing:0.2em;text-transform:uppercase;border:1px solid var(--text3);color:var(--text3);margin-left:0.35rem;vertical-align:middle}
+
+/* PROMO BLOCK */
+.promo-block{border:1px solid var(--border);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--ocean-pale);flex-wrap:wrap;margin-top:2rem}
+.promo-block .pt{font-size:0.48rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ocean);margin-bottom:0.2rem}
+.promo-block .pn{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:300;color:var(--text)}
+
+/* GRUPOS */
+.grupos-section{padding:2.5rem 3rem 0;background:#fff}
+.grupos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1.2rem}
+.grupo-card{background:#fff;padding:0.9rem 1.2rem;text-decoration:none;display:flex;align-items:center;gap:0.6rem;transition:background 0.2s}
+.grupo-card:hover{background:var(--bg2)}
+.grupo-card svg{width:12px;height:12px;color:#25D366;flex-shrink:0}
+.gc-title{font-size:0.56rem;letter-spacing:0.08em;color:var(--text);text-transform:uppercase;margin-bottom:0.1rem}
+.gc-sub{font-size:0.48rem;color:var(--text3)}
+
+/* SOBRE */
+.sobre-section{padding:5rem 3rem;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;background:var(--bg2)}
+.sobre-eye{font-size:0.5rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--ocean);margin-bottom:1rem}
+.sobre-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;line-height:1.05;margin-bottom:1.4rem;color:var(--text)}
+.sobre-title em{font-style:italic;color:var(--ocean)}
+.sobre-text{font-size:0.7rem;line-height:1.9;color:var(--text2);margin-bottom:1.8rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:1.8rem}
+.stat{background:#fff;padding:1.2rem;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:300;color:var(--ocean);display:block;margin-bottom:0.15rem}
+.stat-label{font-size:0.48rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text3)}
+.sobre-btns{display:flex;gap:0.5rem;flex-wrap:wrap}
+.prod-box{border:1px solid var(--border);padding:2.2rem;background:#fff}
+.prod-eye{font-size:0.48rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--ocean);margin-bottom:0.7rem}
+.prod-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:300;margin-bottom:0.9rem;line-height:1.1;color:var(--text)}
+.prod-text{font-size:0.65rem;line-height:1.9;color:var(--text2);margin-bottom:1.3rem}
+.prod-items{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.3rem}
+.prod-item{display:flex;align-items:center;gap:0.6rem;font-size:0.6rem;color:var(--text2)}
+.prod-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--ocean);flex-shrink:0}
+
+footer{padding:2.2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;background:#fff}
+.fl{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:300;letter-spacing:0.15em;text-transform:uppercase;color:var(--ocean)}
+.fc{font-size:0.5rem;letter-spacing:0.14em;color:var(--text3);text-transform:uppercase}
+.fsoc{display:flex;gap:1.3rem}
+.fsoc a{font-size:0.5rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);text-decoration:none;transition:color 0.3s}
+.fsoc a:hover{color:var(--ocean)}
+
+@media(max-width:720px){
+  nav{padding:1.2rem 1.5rem}.nav-right a:not(:last-child){display:none}
+  .hero{padding:3rem 1.5rem 2.5rem}.hero-title .l2{padding-left:1.5rem}
+  .locais-section,.grupos-section{padding:2rem 1.5rem 0}
+  .local-detail .ld-top,.sub-eventos{padding-left:1.5rem;padding-right:1.5rem}
+  .search-bar{padding:1rem 1.5rem}.search-results.open{padding:1rem 1.5rem}
+  .locais-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .local-card{height:150px}
+  .eventos-grid{grid-template-columns:1fr 1fr}
+  .sobre-section{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .ticker-label{display:none}
+  .promo-block{flex-direction:column;align-items:flex-start}
+  .ld-top{flex-direction:column}
+  .ld-actions{min-width:unset;width:100%;flex-direction:row;flex-wrap:wrap}
+  .ld-actions .btn{flex:1;min-width:120px}
+}
+@media(max-width:480px){
+  .locais-grid,.eventos-grid{grid-template-columns:1fr}
+  .local-card{height:180px}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none">
+  <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></symbol>
+  <symbol id="i-wpp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 20a9 9 0 0 0 10 0 9 9 0 0 0 10 0"/><path d="M6 14l-2 6"/><path d="M18 14l2 6"/><path d="M12 3v11"/><path d="M8 9l4-6 4 6"/><path d="M4 14h16"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.486 22 2 17.514 2 12S6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5"/><path d="M12 5l-7 7 7 7"/></symbol>
+</svg>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-eye">Grupo VIP</div>
+    <div class="popup-title">Fique por dentro<br><em>em primeira mão</em></div>
+    <div class="popup-sub">Ingressos antecipados, ofertas exclusivas e novidades antes de todo mundo.</div>
+    <a class="popup-btn" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg style="width:13px;height:13px"><use href="#i-group"/></svg> Entrar no grupo VIP</a>
+    <button class="popup-skip" onclick="closePopup()">Não, obrigado</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">Próximos eventos</div>
+  <div class="ticker-track-wrap"><div class="ticker-track" id="ticker"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <span class="logo" onclick="showHome()">Felipe <em>Nascimento</em></span>
+  <div class="nav-right">
+    <a href="#sobre">Sobre</a>
+    <a href="https://www.instagram.com/felipennascimento2/" target="_blank">Instagram</a>
+    <a href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank">WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eye">Promoção de eventos exclusivos</div>
+  <h1 class="hero-title">Verão<span class="l2"><em>o ano inteiro</em></span></h1>
+  <div class="hero-row">
+    <p class="hero-desc">Litoral norte, Campos do Jordão e São Paulo. Ingressos sem taxa, atendimento direto e os melhores eventos em um só lugar.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+      <a class="btn btn-secondary" href="#locais">Ver eventos</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUPOM -->
+<div class="cupom-bar">
+  <span>Cupom:</span><strong>FELIPEKP</strong><span>·</span><span>Sem taxa no Pix</span><span>·</span><a href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank">Chamar Felipe</a>
+</div>
+
+<!-- BUSCA -->
+<div class="search-bar">
+  <input class="search-input" id="searchIn" type="text" placeholder="Buscar artista ou local..." oninput="doSearch()">
+  <button class="search-btn"><svg style="width:11px;height:11px;display:inline-block;vertical-align:middle;margin-right:4px"><use href="#i-search"/></svg>Buscar</button>
+</div>
+<div class="search-results" id="searchResults"></div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- LOCAIS — HOME                          -->
+<!-- ═══════════════════════════════════════ -->
+<section class="locais-section" id="locais">
+
+  <!-- CAMPOS DO JORDÃO -->
+  <div class="regiao-header">
+    <span class="regiao-pin">📍 Campos do Jordão 2026</span>
+    <div class="regiao-linha"></div>
+  </div>
+
+  <div class="locais-grid">
+    <div class="local-card" onclick="showLocal('chateau')">
+      <img src="https://ugc.production.linktr.ee/f43210e4-9829-4956-b04a-80772d175696_IMG-8866.jpeg" alt="Chateau" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Chateau</div><div class="lc-loc">Campos do Jordão · 04–06 Jun</div></div>
+      <div class="lc-badge">3 noites</div>
+    </div>
+    <div class="local-card" onclick="showLocal('winter-sessions')">
+      <div class="lc-fallback"><span class="lc-fallback-text">Winter Sessions</span></div><!-- FOTO: adicione src na tag img abaixo -->
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Winter Sessions</div><div class="lc-loc">Campos do Jordão · 04 Jun</div></div>
+      <div class="lc-badge">1 noite</div>
+    </div>
+    <div class="local-card" onclick="showLocal('winter-days')">
+      <div class="lc-fallback"><span class="lc-fallback-text">Winter Days</span></div>
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Winter Days</div><div class="lc-loc">Campos do Jordão · 04–05 Jun</div></div>
+      <div class="lc-badge">2 dias</div>
+    </div>
+    <div class="local-card" onclick="showLocal('sertanejo')">
+      <div class="lc-fallback"><span class="lc-fallback-text">Sertanejo</span></div>
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Sertanejo CJ</div><div class="lc-loc">Campos do Jordão · 05 Jun</div></div>
+      <div class="lc-badge">1 noite</div>
+    </div>
+    <div class="local-card" onclick="showLocal('baile')">
+      <div class="lc-fallback"><span class="lc-fallback-text">Baile in Campos</span></div>
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Baile in Campos</div><div class="lc-loc">Campos do Jordão · 06 Jun</div></div>
+      <div class="lc-badge">1 noite</div>
+    </div>
+    <div class="local-card" onclick="showLocal('winter-festival')">
+      <img src="https://ugc.production.linktr.ee/ce930f07-db47-4edc-970e-4e9583976427_482132952-881873093986814-7630538110381439461-n.jpeg" alt="Winter Festival" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Winter Festival</div><div class="lc-loc">Tênis Clube · 05–06 Jun</div></div>
+      <div class="lc-badge">2 noites</div>
+    </div>
+  </div>
+
+  <!-- LITORAL NORTE -->
+  <div class="regiao-header">
+    <span class="regiao-pin">📍 Litoral Norte</span>
+    <div class="regiao-linha"></div>
+  </div>
+
+  <div class="locais-grid">
+    <div class="local-card" onclick="showLocal('laroc')">
+      <img src="https://ugc.production.linktr.ee/6EKvIOgjSgepGG1gpdIt_E83326AC-C3CD-4362-930E-383667941D07.jpeg" alt="Laroc Guarujá" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Laroc</div><div class="lc-loc">Guarujá · São Paulo</div></div>
+      <div class="lc-badge">2 eventos</div>
+    </div>
+    <div class="local-card" onclick="showLocal('parador')">
+      <img src="https://ugc.production.linktr.ee/b25343f0-d9c3-481b-b09c-b18932dc5355_2C16593B-8AE1-4A31-B102-6B1548F5CD94.jpeg" alt="Parador Maresias" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Parador</div><div class="lc-loc">Maresias · São Sebastião</div></div>
+      <div class="lc-badge">1 evento</div>
+    </div>
+    <div class="local-card" onclick="showLocal('seaclub')">
+      <img src="https://ugc.production.linktr.ee/0gtUBZRQSTWrOKZWrgFZ_0ED24DD2-FEAB-4936-B2D2-832137A13900.jpeg" alt="Sea Club Ilhabela" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Sea Club</div><div class="lc-loc">Ilhabela · São Paulo</div></div>
+      <div class="lc-badge tba">Em breve</div>
+    </div>
+    <div class="local-card" onclick="showLocal('mentari')">
+      <img src="https://ugc.production.linktr.ee/c04c0922-acd8-4798-ae4c-85a0eb70be8b_mentari-camburi.jpeg" alt="Mentari Camburi" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Mentari</div><div class="lc-loc">Camburi · São Sebastião</div></div>
+      <div class="lc-badge tba">Em breve</div>
+    </div>
+    <div class="local-card" onclick="showLocal('pakoa')">
+      <img src="https://ugc.production.linktr.ee/vbp2c6jRsOlLQJJMEP4s_convert.png" alt="Pakoa Beach" onerror="this.style.display='none'">
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Pakoa Beach</div><div class="lc-loc">Juquehy · São Sebastião</div></div>
+      <div class="lc-badge tba">Em breve</div>
+    </div>
+    <div class="local-card" onclick="showLocal('araxas')">
+      <div class="lc-fallback"><span class="lc-fallback-text">Araxás Réveillon</span></div>
+      <div class="lc-overlay"></div>
+      <div class="lc-content"><div class="lc-name">Araxás Réveillon</div><div class="lc-loc">Juquehy · São Sebastião</div></div>
+      <div class="lc-badge tba">Em breve</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- DETALHES DE CADA LOCAL                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+
+<!-- ── CHATEAU ── -->
+<div class="local-detail" id="detail-chateau">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <div class="winter-pill">Feriado de Inverno — Corpus Christi</div>
+      <h2 class="ld-name">Chateau <em>2026</em></h2>
+      <div class="ld-loc">Campos do Jordão · 04–06 de Junho</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="promo-block">
+      <div><div class="pt">Cadastro antecipado</div><div class="pn">Pré-venda Chateau 2026</div></div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+        <a class="eb prim" href="https://chat.whatsapp.com/Cuws5FofjupEXCiPTJUjfp" target="_blank"><svg><use href="#i-group"/></svg> Community</a>
+        <a class="eb" href="https://chat.whatsapp.com/CBd3nxLVZz22UlUkpw21j9" target="_blank"><svg><use href="#i-group"/></svg> Grupo 1</a>
+        <a class="eb" href="https://chat.whatsapp.com/HXN7Yspetm58vVAy20ur9f" target="_blank"><svg><use href="#i-group"/></svg> Grupo 2</a>
+      </div>
+    </div>
+    <div class="eventos-grid" style="margin-top:1px">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_NATTAN" -->
+        <div class="ev-placeholder"><span>Nattan</span></div>
+        <div class="ev-img-date">04 Jun · Qui</div>
+        <div class="ev-body">
+          <div class="ev-artist">Nattan</div>
+          <div class="ev-sub">Juninho Campos · Bruna Brambila · Graeff</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_LIU_SYON" -->
+        <div class="ev-placeholder"><span>Liu &amp; Syon</span></div>
+        <div class="ev-img-date">05 Jun · Sex</div>
+        <div class="ev-body">
+          <div class="ev-artist">Liu &amp; Syon Trio</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_DUBDOGZ" -->
+        <div class="ev-placeholder"><span>Dubdogz &amp; Ashibah</span></div>
+        <div class="ev-img-date">06 Jun · Sáb</div>
+        <div class="ev-body">
+          <div class="ev-artist">Dubdogz &amp; Ashibah</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WINTER SESSIONS ── -->
+<div class="local-detail" id="detail-winter-sessions">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <div class="winter-pill">Campos do Jordão · Corpus Christi</div>
+      <h2 class="ld-name">Winter <em>Sessions</em></h2>
+      <div class="ld-loc">04 de Junho · Campos do Jordão</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_BRUNO_BE" -->
+        <div class="ev-placeholder"><span>Bruno Be · Chemical Surf · Viot</span></div>
+        <div class="ev-img-date">04 Jun · Qui</div>
+        <div class="ev-body">
+          <div class="ev-artist">Bruno Be</div>
+          <div class="ev-sub">Chemical Surf · Viot</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WINTER DAYS ── -->
+<div class="local-detail" id="detail-winter-days">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <div class="winter-pill">Campos do Jordão · Corpus Christi</div>
+      <h2 class="ld-name">Winter <em>Days</em></h2>
+      <div class="ld-loc">04–05 de Junho · Campos do Jordão</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_MOCHAKK" -->
+        <div class="ev-placeholder"><span>Mochakk</span></div>
+        <div class="ev-img-date">04 Jun · Qui</div>
+        <div class="ev-body">
+          <div class="ev-artist">Mochakk</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_VINTAGE" -->
+        <div class="ev-placeholder"><span>Vintage Culture</span></div>
+        <div class="ev-img-date">05 Jun · Sex</div>
+        <div class="ev-body">
+          <div class="ev-artist">Vintage Culture</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SERTANEJO ── -->
+<div class="local-detail" id="detail-sertanejo">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <div class="winter-pill">Campos do Jordão · Corpus Christi</div>
+      <h2 class="ld-name">Sertanejo <em>CJ</em></h2>
+      <div class="ld-loc">05 de Junho · Campos do Jordão</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_CLAYTON_ROMARIO" -->
+        <div class="ev-placeholder"><span>Clayton &amp; Romário</span></div>
+        <div class="ev-img-date">05 Jun · Sex</div>
+        <div class="ev-body">
+          <div class="ev-artist">Clayton &amp; Romário</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BAILE IN CAMPOS ── -->
+<div class="local-detail" id="detail-baile">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <div class="winter-pill">Campos do Jordão · Corpus Christi</div>
+      <h2 class="ld-name">Baile <em>in Campos</em></h2>
+      <div class="ld-loc">06 de Junho · Campos do Jordão</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_MC_LIVINHO" -->
+        <div class="ev-placeholder"><span>MC Livinho</span></div>
+        <div class="ev-img-date">06 Jun · Sáb</div>
+        <div class="ev-body">
+          <div class="ev-artist">MC Livinho</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WINTER FESTIVAL ── -->
+<div class="local-detail" id="detail-winter-festival">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <div class="winter-pill">Festival de Inverno</div>
+      <h2 class="ld-name">Winter <em>Festival</em></h2>
+      <div class="ld-loc">Tênis Clube · Campos do Jordão · 05–06 Jun</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_EDSON_HUDSON" -->
+        <div class="ev-placeholder"><span>Edson &amp; Hudson</span></div>
+        <div class="ev-img-date">05 Jun · Sex</div>
+        <div class="ev-body">
+          <div class="ev-artist">Edson &amp; Hudson</div>
+          <div class="ev-sub">Beef Tour</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_BELO_PIXOTE" -->
+        <div class="ev-placeholder"><span>Belo &amp; Pixote</span></div>
+        <div class="ev-img-date">06 Jun · Sáb</div>
+        <div class="ev-body">
+          <div class="ev-artist">Belo &amp; Pixote</div>
+          <div class="ev-sub">Me Leva Festival</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── LAROC ── -->
+<div class="local-detail" id="detail-laroc">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <h2 class="ld-name">Guarujá <em>Laroc</em></h2>
+      <div class="ld-loc">Guarujá · São Paulo</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="https://linktr.ee/larocguaruja" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_ALOK" -->
+        <img class="ev-img-wrap" src="https://ugc.production.linktr.ee/7d1f92e5-c2b7-4e7d-ac01-b10b2abe6426_IMG-3086.jpeg" alt="Alok" style="width:100%;height:160px;object-fit:cover;display:block" onerror="this.style.display='none'">
+        <div class="ev-img-date">19 Abr · Sáb</div>
+        <div class="ev-body">
+          <div class="ev-artist">Alok</div>
+          <div class="ev-links">
+            <a class="eb prim" href="https://embedstore.ingresse.com/tickets/www.ingresse.com/event/91418?coupon=felipekp" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-boat"/></svg> Lancha</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_DUBDOGZ" -->
+        <div class="ev-placeholder"><span>Dubdogz</span></div>
+        <div class="ev-img-date">02 Mai · Sex</div>
+        <div class="ev-body">
+          <div class="ev-artist">Dubdogz</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-boat"/></svg> Lancha</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem"><span class="section-label">Grupos — Litoral Norte</span>
+    <div class="grupos-grid">
+      <a class="grupo-card" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Grupo 1</div><div class="gc-sub">Festas Litoral Norte</div></div></a>
+      <a class="grupo-card" href="https://chat.whatsapp.com/KwUYMabgq3QCN4TkFVECo0" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Grupo 2</div><div class="gc-sub">Festas Litoral Norte</div></div></a>
+      <a class="grupo-card" href="https://chat.whatsapp.com/LoBDBhxRYpJ9Pb2PoTeugo" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Grupo 3</div><div class="gc-sub">Festas Litoral Norte</div></div></a>
+    </div></div>
+  </div>
+</div>
+
+<!-- ── PARADOR ── -->
+<div class="local-detail" id="detail-parador">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <h2 class="ld-name">Parador <em>Maresias</em></h2>
+      <div class="ld-loc">Maresias · São Sebastião · Cod: sohasmelhores</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="https://linktr.ee/Parador.Maresias" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div class="eventos-grid">
+      <div class="ev-card">
+        <!-- FOTO: src="URL_FOTO_ASHIBAH" -->
+        <div class="ev-placeholder"><span>Ashibah</span></div>
+        <div class="ev-img-date">02 Mai · Sex</div>
+        <div class="ev-body">
+          <div class="ev-artist">Ashibah</div>
+          <div class="ev-links">
+            <a class="eb prim" href="#" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Camarote</a>
+            <a class="eb" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Felipe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem"><span class="section-label">Grupos — Litoral Norte</span>
+    <div class="grupos-grid">
+      <a class="grupo-card" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Grupo 1</div><div class="gc-sub">Festas Litoral Norte</div></div></a>
+      <a class="grupo-card" href="https://chat.whatsapp.com/KwUYMabgq3QCN4TkFVECo0" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Grupo 2</div><div class="gc-sub">Festas Litoral Norte</div></div></a>
+      <a class="grupo-card" href="https://chat.whatsapp.com/LoBDBhxRYpJ9Pb2PoTeugo" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Grupo 3</div><div class="gc-sub">Festas Litoral Norte</div></div></a>
+    </div></div>
+  </div>
+</div>
+
+<!-- ── SEA CLUB ── -->
+<div class="local-detail" id="detail-seaclub">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <h2 class="ld-name">Sea <em>Club</em></h2>
+      <div class="ld-loc">Ilhabela · São Paulo</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="https://linktr.ee/seaclub" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div style="padding:3rem 0;text-align:center">
+      <div class="winter-pill" style="display:inline-flex">Programação em breve</div>
+      <p style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:300;color:var(--text2);margin-top:1rem">Novidades chegando em breve.<br><em style="color:var(--ocean)">Fique ligado!</em></p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Avise-me pelo WhatsApp</a>
+        <a class="btn btn-secondary" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg> Entrar no grupo VIP</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MENTARI ── -->
+<div class="local-detail" id="detail-mentari">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <h2 class="ld-name">Mentari <em>Ocean Club</em></h2>
+      <div class="ld-loc">Camburi · São Sebastião</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="https://linktr.ee/mentari_camburi" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div style="padding:3rem 0;text-align:center">
+      <div class="winter-pill" style="display:inline-flex">Programação em breve</div>
+      <p style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:300;color:var(--text2);margin-top:1rem">Novidades chegando em breve.<br><em style="color:var(--ocean)">Fique ligado!</em></p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Avise-me pelo WhatsApp</a>
+        <a class="btn btn-secondary" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg> Entrar no grupo VIP</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAKOA ── -->
+<div class="local-detail" id="detail-pakoa">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <h2 class="ld-name">Pakoa <em>Beach</em></h2>
+      <div class="ld-loc">Juquehy · São Sebastião</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="https://linktr.ee/pakoa_beach" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div style="padding:3rem 0;text-align:center">
+      <div class="winter-pill" style="display:inline-flex">Programação em breve</div>
+      <p style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:300;color:var(--text2);margin-top:1rem">Novidades chegando em breve.<br><em style="color:var(--ocean)">Fique ligado!</em></p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Avise-me pelo WhatsApp</a>
+        <a class="btn btn-secondary" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg> Entrar no grupo VIP</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ARAXÁS RÉVEILLON ── -->
+<div class="local-detail" id="detail-araxas">
+  <div class="ld-top">
+    <div>
+      <button class="ld-back" onclick="showHome()"><svg style="width:11px;height:11px"><use href="#i-back"/></svg> Todos os locais</button>
+      <h2 class="ld-name">Araxás <em>Réveillon</em></h2>
+      <div class="ld-loc">Juquehy · São Sebastião</div>
+    </div>
+    <div class="ld-actions">
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-ticket"/></svg> Comprar com desconto</a>
+      <a class="btn btn-secondary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-star"/></svg> Reserva de camarote</a>
+      <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+    </div>
+  </div>
+  <div class="sub-eventos">
+    <div style="padding:3rem 0;text-align:center">
+      <div class="winter-pill" style="display:inline-flex">Programação em breve</div>
+      <p style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:300;color:var(--text2);margin-top:1rem">Novidades chegando em breve.<br><em style="color:var(--ocean)">Fique ligado!</em></p>
+      <div style="margin-top:1.5rem;display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Avise-me pelo WhatsApp</a>
+        <a class="btn btn-secondary" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg> Entrar no grupo VIP</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRUPOS GERAIS -->
+<section class="grupos-section" id="grupos-gerais">
+  <span class="section-label">Todas as comunidades</span>
+  <div class="grupos-grid">
+    <a class="grupo-card" href="https://chat.whatsapp.com/Cuws5FofjupEXCiPTJUjfp" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Pré-venda Chateau 2026</div><div class="gc-sub">Community WhatsApp</div></div></a>
+    <a class="grupo-card" href="https://chat.whatsapp.com/CBd3nxLVZz22UlUkpw21j9" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Campos do Jordão 2026</div><div class="gc-sub">Grupo 1</div></div></a>
+    <a class="grupo-card" href="https://chat.whatsapp.com/HXN7Yspetm58vVAy20ur9f" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Campos do Jordão 2026</div><div class="gc-sub">Grupo 2</div></div></a>
+    <a class="grupo-card" href="https://chat.whatsapp.com/HQvZt2PdnDtINEYGeoD1Ly" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Festas Litoral Norte</div><div class="gc-sub">Grupo 1</div></div></a>
+    <a class="grupo-card" href="https://chat.whatsapp.com/KwUYMabgq3QCN4TkFVECo0" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Festas Litoral Norte</div><div class="gc-sub">Grupo 2</div></div></a>
+    <a class="grupo-card" href="https://chat.whatsapp.com/LoBDBhxRYpJ9Pb2PoTeugo" target="_blank"><svg><use href="#i-group"/></svg><div><div class="gc-title">Festas Litoral Norte</div><div class="gc-sub">Grupo 3</div></div></a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre-section" id="sobre">
+  <div>
+    <div class="sobre-eye">Sobre</div>
+    <h2 class="sobre-title">Felipe<br><em>Nascimento</em></h2>
+    <p class="sobre-text">Especialista em promoção de eventos premium no litoral norte paulista e Campos do Jordão. Conectando o público certo às melhores experiências — com ingressos sem taxa, atendimento direto e grupos exclusivos.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Locais parceiros</span></div>
+      <div class="stat"><span class="stat-num">20+</span><span class="stat-label">Eventos por temporada</span></div>
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Grupos ativos</span></div>
+      <div class="stat"><span class="stat-num">0</span><span class="stat-label">Taxa no Pix</span></div>
+    </div>
+    <div class="sobre-btns">
+      <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar com Felipe</a>
+      <a class="btn btn-secondary" href="https://www.instagram.com/felipennascimento2/" target="_blank"><svg><use href="#i-ig"/></svg> Instagram</a>
+    </div>
+  </div>
+  <div class="prod-box">
+    <div class="prod-eye">Para produtores</div>
+    <div class="prod-title">Divulgue seu evento para o público certo</div>
+    <p class="prod-text">Trabalho com promoção direta para uma base qualificada de pessoas que realmente vão aos eventos. Sem achismo — só resultado.</p>
+    <div class="prod-items">
+      <div class="prod-item">Divulgação em grupos com público segmentado</div>
+      <div class="prod-item">Venda de ingressos sem taxa via Pix</div>
+      <div class="prod-item">Atendimento direto e personalizado</div>
+      <div class="prod-item">Presença no litoral norte e Campos do Jordão</div>
+    </div>
+    <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank"><svg><use href="#i-wpp"/></svg> Falar sobre parceria</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">FN</div>
+  <div class="fc">© 2026 Felipe Nascimento</div>
+  <div class="fsoc">
+    <a href="https://www.instagram.com/felipennascimento2/" target="_blank">@felipennascimento2</a>
+    <a href="https://api.whatsapp.com/send?phone=5513997237206" target="_blank">WhatsApp</a>
+    <a href="https://linktr.ee/felipennascimento" target="_blank">Linktree</a>
+  </div>
+</footer>
+
+<script>
+function closePopup(){document.getElementById('popup').style.display='none'}
+
+const eventos=[
+  {date:'19 Abr',artist:'Alok',venue:'Guarujá Laroc',href:'https://embedstore.ingresse.com/tickets/www.ingresse.com/event/91418?coupon=felipekp'},
+  {date:'02 Mai',artist:'Dubdogz',venue:'Guarujá Laroc',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'02 Mai',artist:'Ashibah',venue:'Parador Maresias',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'04 Jun',artist:'Nattan',venue:'Chateau — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'04 Jun',artist:'Bruno Be',venue:'Winter Sessions — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'04 Jun',artist:'Mochakk',venue:'Winter Days — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'05 Jun',artist:'Liu & Syon Trio',venue:'Chateau — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'05 Jun',artist:'Vintage Culture',venue:'Winter Days — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'05 Jun',artist:'Clayton & Romário',venue:'Sertanejo CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'05 Jun',artist:'Edson & Hudson',venue:'Winter Festival — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'06 Jun',artist:'Dubdogz & Ashibah',venue:'Chateau — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'06 Jun',artist:'MC Livinho',venue:'Baile in Campos — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+  {date:'06 Jun',artist:'Belo & Pixote',venue:'Winter Festival — CJ',href:'https://api.whatsapp.com/send?phone=5513997237206'},
+];
+
+(function(){
+  const t=document.getElementById('ticker');
+  const d=[...eventos,...eventos];
+  t.innerHTML=d.map(e=>`<a class="ticker-item" href="${e.href}" target="_blank"><span class="td">${e.date}</span><span style="opacity:0.3">·</span><span>${e.artist}</span><span style="opacity:0.5">— ${e.venue}</span><span class="ticker-dot"></span></a>`).join('');
+})();
+
+function showLocal(id){
+  document.getElementById('locais').style.display='none';
+  document.getElementById('grupos-gerais').style.display='none';
+  document.querySelectorAll('.local-detail').forEach(d=>d.classList.remove('active'));
+  document.getElementById('detail-'+id).classList.add('active');
+  window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+}
+
+function showHome(){
+  document.getElementById('locais').style.display='';
+  document.getElementById('grupos-gerais').style.display='';
+  document.querySelectorAll('.local-detail').forEach(d=>d.classList.remove('active'));
+  window.scrollTo({top:document.getElementById('locais').offsetTop-80,behavior:'smooth'});
+}
+
+function doSearch(){
+  const q=document.getElementById('searchIn').value.toLowerCase().trim();
+  const res=document.getElementById('searchResults');
+  if(!q){res.className='search-results';return}
+  const m=eventos.filter(e=>e.artist.toLowerCase().includes(q)||e.venue.toLowerCase().includes(q)||e.date.toLowerCase().includes(q));
+  res.innerHTML=m.length?m.map(e=>`<div class="sr-item"><div><div class="sr-name">${e.artist}</div><div class="sr-meta">${e.date} · ${e.venue}</div></div><a class="sr-link" href="${e.href}" target="_blank">Ver ingresso</a></div>`).join(''):'<div class="sr-none">Nenhum evento encontrado.</div>';
+  res.className='search-results open';
+}
+</script>
+</body>
+</html>
